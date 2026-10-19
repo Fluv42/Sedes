@@ -1,6 +1,6 @@
 # Sedes handoff
 
-Updated October 14, 2026 (Claude). LotFlow is shelved (like PMRTool); the Wellspring Counselling site (`../WellspringWebsite`, Micah's mom's practice) takes its place as the current project on Home and About.
+Updated October 19, 2026 (Claude): scroll reveals fall back after 4 seconds, and the footer's music heart is a bigger target. Before that, October 14, 2026: LotFlow is shelved (like PMRTool); the Wellspring Counselling site (`../WellspringWebsite`, Micah's mom's practice) takes its place as the current project on Home and About.
 
 ## Where things are
 
@@ -21,6 +21,8 @@ Updated October 14, 2026 (Claude). LotFlow is shelved (like PMRTool); the Wellsp
 ## Verified
 
 `npm run check` passes. Checked in the in-app browser (Chromium) at desktop and phone widths, light and dark, all four times of day. Sound start, gesture unlock and the intro hand-off were checked with instrumentation; animations were not watched in real time because the preview pane was often in the background.
+
+2026-10-19: every route checked at 375 px for sideways scroll, tap targets, control names, headings and form labels (the only problem was the 11 px music heart, now 31 px), and text contrast checked on Home, About, Projects, Contact and a project page in day (light) and night (dark): all at least 4.5:1. With the page script deleted, everything marked `data-reveal` now shows after 4 seconds (`index.html`; the build test runs the head script to check it).
 
 Not verified: real iPhone Safari, Firefox, a screen reader pass, how the sound levels actually sound.
 

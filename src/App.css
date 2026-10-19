@@ -1300,9 +1300,11 @@ video.meadow-source.is-playing {
 .music-toggle {
   display: inline-grid;
   place-items: center;
-  /* The same space on either side: from the divider, and to "Music by". */
-  margin-right: .55em;
-  padding: 0;
+  /* The same space on either side: from the divider, and to "Music by". The heart is only 11 px,
+     so 10 px of padding all round makes a target a finger can hit (31 px), and the margin takes
+     the padding back so nothing around it moves. */
+  margin: -10px calc(.55em - 10px) -10px -10px;
+  padding: 10px;
   color: var(--walnut);
   background: none;
   border: 0;

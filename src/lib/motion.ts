@@ -55,6 +55,8 @@ export function scrollToTop() {
 
 // Elements marked data-reveal fade up once when they first come into view.
 export function watchReveals(root: ParentNode) {
+  // Tells the head script (index.html) the reveals are running, so it doesn't show them all early.
+  document.documentElement.setAttribute('data-reveals', '')
   const items = [...root.querySelectorAll<HTMLElement>('[data-reveal]')]
   if (reduced() || !('IntersectionObserver' in window)) { items.forEach(item => item.classList.add('is-in')); return () => {} }
   const observer = new IntersectionObserver(entries => {

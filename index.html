@@ -29,6 +29,11 @@
       (function () {
         var root = document.documentElement
         root.classList.add('js')
+        // Reveals wait for the page script. If it hasn't started them within 4 seconds (a slow
+        // connection, or it failed to load), show everything as it is instead, as the intro does.
+        setTimeout(function () {
+          if (!root.hasAttribute('data-reveals')) root.classList.remove('js')
+        }, 4000)
         try {
           // Same hours as src/lib/daypart.ts; ?time= previews another part of the day.
           var asked = new URLSearchParams(location.search).get('time')

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile, access } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import test from 'node:test'
+import { runInNewContext } from 'node:vm'
 import { paths } from '../.ssr/entry-server.js'
 
 const root = resolve('dist')
@@ -106,6 +107,39 @@ test('the résumé is offered on About and Contact in both formats', () => {
     assert.match(html, /href="\/resume\/Micah-VanEwyk-Resume\.pdf"/, `${path}: PDF`)
     assert.match(html, /href="\/resume\/Micah-VanEwyk-Resume\.docx"/, `${path}: Word`)
   }
+})
+
+test('what fades in on scroll still shows if the page script is slow or never loads', async () => {
+  const html = pages.find(page => page.path === '/about').html
+  const headScript = html.match(/<script>([\s\S]*?)<\/script>/)[1]
+  // Runs the real head script against a stand-in page, then lets its timers go off.
+  const afterWait = ({ scriptStarted }) => {
+    const classes = new Set()
+    const attributes = new Set()
+    const timers = []
+    const root = {
+      classList: { add: name => classes.add(name), remove: name => classes.delete(name), contains: name => classes.has(name) },
+      setAttribute: name => attributes.add(name),
+      hasAttribute: name => attributes.has(name),
+    }
+    runInNewContext(headScript, {
+      document: { documentElement: root },
+      location: { pathname: '/about', search: '' },
+      window: { matchMedia: () => ({ matches: false }) },
+      localStorage: { getItem: () => null },
+      URLSearchParams,
+      setTimeout: (run, ms) => timers.push({ run, ms }),
+    })
+    assert.ok(classes.has('js'), 'reveals are armed before the first paint')
+    assert.ok(timers.some(timer => timer.ms <= 4000), 'with a time limit of a few seconds')
+    if (scriptStarted) root.setAttribute('data-reveals')
+    for (const timer of timers) timer.run()
+    return classes.has('js')
+  }
+  assert.equal(afterWait({ scriptStarted: false }), false, 'no page script in time: everything shows as it is')
+  assert.equal(afterWait({ scriptStarted: true }), true, 'the page script started: things fade in as they scroll into view')
+  const bundle = html.match(/src="(\/assets\/index-[^"]+\.js)"/)[1]
+  assert.match(await readFile(resolve(root, bundle.slice(1)), 'utf8'), /data-reveals/, 'the page script says when it has started')
 })
 
 test('the security policy allows the inline head script by its fingerprint', async () => {

@@ -87,7 +87,7 @@ function Home() {
     <section className="about-teaser" aria-labelledby="about-teaser-title">
       <h2 id="about-teaser-title" data-reveal>A little about me</h2>
       <div>
-        <p className="statement" data-reveal>I’m the IT specialist for a group of car dealerships. Right now I’m building a new website for my mom’s counselling practice. I live on a farm in Southwestern Ontario.</p>
+        <p className="statement" data-reveal>I’m the IT specialist for a group of car dealerships, and I built the ticketing system I run the desk on. I live on a farm in Southwestern Ontario.</p>
         <Link className="cta" href="/about" data-reveal>More about me <Arrow /></Link>
       </div>
     </section>
@@ -123,8 +123,18 @@ function ResumeMenu() {
 }
 
 // Micah and Jessie, shown one at a time when the About picture is hovered or tapped
-// (public/media/personal, which is kept out of the repository).
+// (public/media/personal, which is kept out of the repository). The first six are from the
+// proposal, and the first photo of a visit is always one of them.
+const engagement: Photo[] = [
+  { src: '/media/personal/proposal.jpg', grow: 1.6, width: 1400, height: 1570, faces: [[0.44, 0.2], [0.56, 0.27]], face: 0.09, alt: 'Micah down on one knee asking Jessie to marry him, under a big umbrella beside a field' },
+  { src: '/media/personal/ring.jpg', width: 1333, height: 2000, faces: [[0.48, 0.17], [0.65, 0.47]], face: 0.17, alt: 'Jessie showing her engagement ring beside Micah under an umbrella, both smiling' },
+  { src: '/media/personal/laughing.jpg', frame: 0.9, grow: 1.2, width: 1206, height: 804, faces: [[0.31, 0.56], [0.62, 0.36]], face: 0.14, alt: 'Jessie laughing with her arms around Micah, her engagement ring on her hand' },
+  { src: '/media/personal/look-up.jpg', width: 1333, height: 2000, faces: [[0.47, 0.3], [0.5, 0.48]], face: 0.18, alt: 'Jessie smiling up at Micah under an umbrella, holding her bouquet' },
+  { src: '/media/personal/willow.jpg', width: 1333, height: 2000, faces: [[0.52, 0.2], [0.44, 0.42]], face: 0.15, alt: 'Micah standing behind Jessie under a willow, both smiling, her hand with the ring at her chest' },
+  { src: '/media/personal/hands.jpg', width: 1335, height: 2000, faces: [[0.29, 0.42], [0.69, 0.32]], face: 0.12, alt: 'Jessie and Micah holding hands and laughing on the grass by a willow' },
+]
 const together: Photo[] = [
+  ...engagement,
   { src: '/media/personal/doorway.jpg', grow: 1.65, frame: 1.3, width: 1204, height: 1400, faces: [[0.37, 0.43], [0.55, 0.24]], face: 0.09, alt: 'Micah and Jessie smiling in front of a wooden door in a stone wall' },
   { src: '/media/personal/selfie.jpg', grow: 1.2, width: 1500, height: 2000, faces: [[0.29, 0.6], [0.64, 0.3]], face: 0.15, alt: 'A selfie of Jessie and Micah under a grey sky, with autumn trees behind' },
   { src: '/media/personal/lift.jpg', width: 1333, height: 2000, faces: [[0.38, 0.35], [0.49, 0.3]], oval: { cx: 0.5, cy: 0.54, rx: 0.82, ry: 0.58, angle: 90 }, alt: 'Micah lifting Jessie off her feet under yellow autumn leaves' },
@@ -138,7 +148,7 @@ const together: Photo[] = [
 function About() {
   return <section className="split-page about">
     <div className="split-media" data-reveal>
-      <Meadow still alternate={{ label: 'Show a photo of Micah and Jessie', photos: together }} />
+      <Meadow still alternate={{ label: 'Show a photo of Micah and Jessie', photos: together, lead: engagement.length }} />
     </div>
     <div className="prose">
       <div className="title-row" data-reveal>
@@ -146,14 +156,14 @@ function About() {
         <ResumeMenu />
       </div>
       <p className="lede" data-reveal>I’m Micah, an IT specialist and developer. I live on a farm in Southwestern Ontario.</p>
-      <p data-reveal>I’m the IT specialist for five dealerships and a body shop, about 210 people. Day to day that means logins, printers, VPN access and software, sorted in person, over Teams or on the phone, and working with our outside IT providers when something is bigger. I also built <Link href="/projects/lotflow">LotFlow</Link>, an app for tracking their vehicles from reconditioning to delivery, which has since been shelved. Right now I’m building <Link href="/projects/wellspring">a new website</Link> for my mom’s counselling practice.</p>
+      <p data-reveal>I’m the IT specialist for five dealerships and a body shop, about 210 people. Day to day that means logins, printers, VPN access and software, sorted in person, over Teams or on the phone, and working with our outside IT providers when something is bigger. Every one of those calls goes into <Link href="/projects/resolve">Resolve</Link>, the ticketing system I built for the job. Before that I built <Link href="/projects/lotflow">LotFlow</Link>, an app for tracking their vehicles from reconditioning to delivery, which has since been shelved. I also built <Link href="/projects/wellspring">the website</Link> for my mom’s counselling practice.</p>
       <p data-reveal>I finished my Bachelor of Information Technology at Carleton in 2025, in Information Resource Management, done jointly with Algonquin College. Along the way I did a co-op in IT support at Bluewater Health, and worked as an information management assistant at Agriculture and Agri-Food Canada, where I built the <Link href="/projects/server-cleanup">server cleanup tool</Link>.</p>
       <dl className="toolkit" data-reveal>
         <div><dt>Support</dt><dd>Windows and macOS, Microsoft 365 and Teams, VPN and network printers, Cloudflare DNS, NAS setup, Cherwell</dd></div>
         <div><dt>Building</dt><dd>React and TypeScript, Python, Django, Express, SQLite, Git</dd></div>
       </dl>
       <p data-reveal>Outside of work I play a lot of Soulslikes (Elden Ring, Sekiro, Lies of P), mostly for the builds and the lore, and modded Minecraft. I like tinkering with computers, my Steam Deck and smart-home gear, and building or refinishing things around the house. Lately I’ve been customizing my Kobo e-reader with the font you’re now reading. <a href="https://github.com/nicoverbruggen/libron">Libron</a>!<a className="inline-icon" href="https://github.com/nicoverbruggen/libron" aria-label="Libron on GitHub" title="Libron on GitHub"><GitHubIcon /></a></p>
-      <p data-reveal>My girlfriend Jessie and I have been together for seven years. She’s in her final year of medical school and on track to become an anesthesiologist. <span className="photo-hint">That’s us in the picture: hover over it, or tap it, to see.</span></p>
+      <p data-reveal>My fiancée Jessie and I have been together for seven years. I proposed this fall, and she said yes! She’s in her final year of medical school and on track to become an anesthesiologist. <span className="photo-hint">That’s us in the picture: hover over it, or tap it, to see.</span></p>
       <Link className="cta" href="/projects" data-reveal>See the projects <Arrow /></Link>
     </div>
   </section>
@@ -215,6 +225,7 @@ function ProjectPage({ project }: { project: Project }) {
           <div><dt>Role</dt><dd>{project.role}</dd></div>
           <div><dt>Stack</dt><dd>{project.stack}</dd></div>
         </dl>
+        {project.site && <a className="cta" href={project.site}>Visit {new URL(project.site).host} <Arrow /></a>}
         {project.repository && <a className="cta" href={project.repository}>Source on GitHub <Arrow /></a>}
       </div>
     </header>

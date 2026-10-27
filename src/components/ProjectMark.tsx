@@ -4,6 +4,10 @@ import { Stalk } from './Stalk'
 // Each project shows its own mark: the real app icon where one exists, otherwise a plain tile.
 export function ProjectMark({ project, size = 'small' }: { project: Project; size?: 'small' | 'large' }) {
   const className = `project-mark mark-${project.mark} mark-${size}`
+  // Resolve's own app icon (its favicon, public/media/resolve).
+  if (project.mark === 'resolve') {
+    return <div className={className} aria-hidden="true"><img src="/media/resolve/resolve-mark.svg" alt="" /></div>
+  }
   // LotFlow's own app icon, from the official logo pack (public/media/lotflow).
   if (project.mark === 'lotflow') {
     return <div className={className} aria-hidden="true"><img src="/media/lotflow/lotflow-app-icon.svg" alt="" /></div>

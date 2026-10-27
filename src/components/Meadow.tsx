@@ -333,7 +333,8 @@ function ovalFor(photo: Photo) {
   }
 }
 
-export interface Alternate { label: string; photos: Photo[] }
+// `lead`: the first photo opened on a visit is one of the first `lead` photos (About's newest).
+export interface Alternate { label: string; photos: Photo[]; lead?: number }
 
 // The centre of the picture is sharp; towards the edges it softens and takes on a wash of paper
 // until it becomes the page (like Monocle or Arc), and its colours glow out around it (like
@@ -407,11 +408,13 @@ export function Meadow({ still = false, alt, alternate }: { still?: boolean; alt
   const shape = photo && ovalFor(photo)
   // A random photo each time, never the same one twice in a row. Only the chosen one is fetched
   // (ahead of time, so it's ready when the picture is next opened).
-  const pickNext = () => {
+  const pickNext = (first = false) => {
     if (!alternate) return
     const count = alternate.photos.length
     setShown(index => {
-      const next = (index + 1 + Math.floor(Math.random() * (count - 1))) % count
+      const next = first && alternate.lead
+        ? Math.floor(Math.random() * Math.min(alternate.lead, count))
+        : (index + 1 + Math.floor(Math.random() * (count - 1))) % count
       // Fetched and decoded now, so it's ready to draw the moment it's opened.
       const ahead = new Image()
       ahead.src = alternate.photos[next].src
@@ -423,14 +426,14 @@ export function Meadow({ still = false, alt, alternate }: { still?: boolean; alt
   const open = (value: boolean) => {
     window.clearTimeout(advance.current)
     setOpened(value)
-    if (!value) advance.current = window.setTimeout(pickNext, 1200)
+    if (!value) advance.current = window.setTimeout(() => pickNext(), 1200)
   }
   // The first one is picked once the page is running (the server can't pick at random).
   // ?photo=1 (to the number of photos) previews one in particular.
   useEffect(() => {
     const asked = Number(new URLSearchParams(location.search).get('photo'))
     const preview = alternate && asked >= 1 && asked <= alternate.photos.length
-    advance.current = window.setTimeout(preview ? () => setShown(asked - 1) : pickNext, 0)
+    advance.current = window.setTimeout(preview ? () => setShown(asked - 1) : () => pickNext(true), 0)
     return () => window.clearTimeout(advance.current)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

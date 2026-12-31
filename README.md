@@ -1,6 +1,6 @@
 # Sedes
 
-The personal site of Micah VanEwyk, IT specialist and developer in Southwestern Ontario.
+The personal site of Micah VanEwyk, technical support analyst and developer in Southwestern Ontario.
 Live at **[sedes.ca](https://sedes.ca)**.
 
 The name comes from *Sedes Sapientiae*, the Seat of Wisdom: the site is the seat, and the work is what it holds.
@@ -11,7 +11,7 @@ The name comes from *Sedes Sapientiae*, the Seat of Wisdom: the site is the seat
 - **Ambient colour.** A 48 × 27 canvas samples every video frame, blends it into the last, and is blown up and blurred behind the picture, so its colours spill onto the page (like YouTube's ambient mode).
 - **An intro that waits.** The page opens zoomed in on the video while "Sedes" is written across it, then pulls back like stepping away from a window when the visitor scrolls or presses the arrow. Only transforms are animated, so it stays smooth.
 - **Layered sound.** A song, plus a field recording that matches the time of day (mostly from Niagara-on-the-Lake), played through Web Audio so it loops without a gap. One button steps through on, muted, music only and ambient only.
-- **Projects** with a category filter and search, and a write-up for each.
+- **Projects** with a category filter and search, a write-up for each, and an archive for the ones no longer in use.
 - **Pre-rendered** to static HTML for every route, then hydrated by React, so pages load as plain HTML and work without JavaScript.
 
 ## Accessibility and performance

@@ -72,7 +72,7 @@ function Home() {
         <p className="hello">Hello, I’m</p>
         <h1 id="home-title">Micah <span className="surname">VanEwyk</span></h1>
         <p className="alias">/ {site.alias}</p>
-        <p className="lede">IT specialist and developer in Southwestern Ontario. I keep things running for the people I work with, and build software to make their work easier.</p>
+        <p className="lede">Technical support analyst and developer in Southwestern Ontario. I keep things running for the people I work with, and build software to make their work easier.</p>
         <Link className="cta" href="/about">About me <Arrow /></Link>
       </div>
     </section>
@@ -87,7 +87,7 @@ function Home() {
     <section className="about-teaser" aria-labelledby="about-teaser-title">
       <h2 id="about-teaser-title" data-reveal>A little about me</h2>
       <div>
-        <p className="statement" data-reveal>I’m the IT specialist for a group of car dealerships, and I built the ticketing system I run the desk on. I live on a farm in Southwestern Ontario.</p>
+        <p className="statement" data-reveal>I’m an associate technical support analyst at Optum, part of UnitedHealth Group. Before that I looked after IT for a group of car dealerships. I live on a farm in Southwestern Ontario.</p>
         <Link className="cta" href="/about" data-reveal>More about me <Arrow /></Link>
       </div>
     </section>
@@ -116,8 +116,8 @@ function ResumeMenu() {
   return <details className="resume" ref={menu} data-reveal>
     <summary>My résumé <span className="caret" aria-hidden="true">▾</span></summary>
     <ul>
-      <li><a href="/resume/Micah-VanEwyk-Resume.pdf" download>PDF <span>86 KB</span></a></li>
-      <li><a href="/resume/Micah-VanEwyk-Resume.docx" download>Word <span>11 KB</span></a></li>
+      <li><a href="/resume/Micah-VanEwyk-Resume.pdf" download>PDF <span>90 KB</span></a></li>
+      <li><a href="/resume/Micah-VanEwyk-Resume.docx" download>Word <span>12 KB</span></a></li>
     </ul>
   </details>
 }
@@ -155,11 +155,13 @@ function About() {
         <h1>About</h1>
         <ResumeMenu />
       </div>
-      <p className="lede" data-reveal>I’m Micah, an IT specialist and developer. I live on a farm in Southwestern Ontario.</p>
-      <p data-reveal>I’m the IT specialist for five dealerships and a body shop, about 210 people. Day to day that means logins, printers, VPN access and software, sorted in person, over Teams or on the phone, and working with our outside IT providers when something is bigger. Every one of those calls goes into <Link href="/projects/resolve">Resolve</Link>, the ticketing system I built for the job. Before that I built <Link href="/projects/lotflow">LotFlow</Link>, an app for tracking their vehicles from reconditioning to delivery, which has since been shelved. I also built <Link href="/projects/wellspring">the website</Link> for my mom’s counselling practice.</p>
+      <p className="lede" data-reveal>I’m Micah, a technical support analyst and developer. I live on a farm in Southwestern Ontario.</p>
+      <p data-reveal>In December 2026 I joined Optum, part of UnitedHealth Group, as an associate technical support analyst. I work remotely. The first few months are training and onboarding, with project work to follow.</p>
+      <p data-reveal>Before that I was the IT specialist for five dealerships and a body shop, about 210 people. Day to day that meant logins, printers, VPN access and software, sorted in person, over Teams or on the phone, and working with our outside IT providers when something was bigger. I spent my last couple of months there on a VoIP phone network across all the dealerships, working with the company that supplied the phones, between the usual calls and the odd repair to an old printer. I stayed to see the phones through, and they were finished the day before I left. While I was there I also built <Link href="/projects/resolve">Resolve</Link>, a ticketing system, and <Link href="/projects/lotflow">LotFlow</Link>, an app for tracking vehicles from reconditioning to delivery. Neither is in use now, but both are written up here.</p>
+      <p data-reveal>On my own time, I built <Link href="/projects/wellspring">the website</Link> for my mom’s counselling practice.</p>
       <p data-reveal>I finished my Bachelor of Information Technology at Carleton in 2025, in Information Resource Management, done jointly with Algonquin College. Along the way I did a co-op in IT support at Bluewater Health, and worked as an information management assistant at Agriculture and Agri-Food Canada, where I built the <Link href="/projects/server-cleanup">server cleanup tool</Link>.</p>
       <dl className="toolkit" data-reveal>
-        <div><dt>Support</dt><dd>Windows and macOS, Microsoft 365 and Teams, VPN and network printers, Cloudflare DNS, NAS setup, Cherwell</dd></div>
+        <div><dt>Support</dt><dd>Windows and macOS, Microsoft 365 and Teams, VPN and network printers, VoIP phones, Cloudflare DNS, NAS setup, Cherwell</dd></div>
         <div><dt>Building</dt><dd>React and TypeScript, Python, Django, Express, SQLite, Git</dd></div>
       </dl>
       <p data-reveal>Outside of work I play a lot of Soulslikes (Elden Ring, Sekiro, Lies of P), mostly for the builds and the lore, and modded Minecraft. I like tinkering with computers, my Steam Deck and smart-home gear, and building or refinishing things around the house. Lately I’ve been customizing my Kobo e-reader with the font you’re now reading. <a href="https://github.com/nicoverbruggen/libron">Libron</a>!<a className="inline-icon" href="https://github.com/nicoverbruggen/libron" aria-label="Libron on GitHub" title="Libron on GitHub"><GitHubIcon /></a></p>
@@ -180,6 +182,9 @@ function Projects() {
     return projects.filter(project =>
       (category === 'All' || project.category === category) && words.every(word => searchable(project).includes(word)))
   }, [category, query])
+  // Work that's no longer in use sits in its own section under the rest.
+  const current = shown.filter(project => !project.archived)
+  const archive = shown.filter(project => project.archived)
 
   return <>
     <header className="page-heading" data-reveal>
@@ -200,9 +205,13 @@ function Projects() {
       </label>
     </div>
     <p className="visually-hidden" aria-live="polite">{shown.length} of {projects.length} projects shown</p>
-    {shown.length
-      ? <WorkList items={shown} heading="h2" live />
-      : <p className="no-results">Nothing matches that. Try another word, or <button type="button" onClick={() => { setQuery(''); setCategory('All') }}>show everything</button>.</p>}
+    {current.length > 0 && <WorkList items={current} heading="h2" live />}
+    {archive.length > 0 && <section className="archive" aria-labelledby="archive-title">
+      <h2 id="archive-title">Archive</h2>
+      <p>Things I built that aren’t in use anymore.</p>
+      <WorkList items={archive} heading="h3" live />
+    </section>}
+    {shown.length === 0 && <p className="no-results">Nothing matches that. Try another word, or <button type="button" onClick={() => { setQuery(''); setCategory('All') }}>show everything</button>.</p>}
   </>
 }
 

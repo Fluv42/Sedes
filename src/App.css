@@ -934,6 +934,20 @@ video.meadow-source.is-playing {
   border-bottom: 1px solid currentColor;
 }
 
+/* Projects no longer in use, under the rest. */
+.archive {
+  padding-top: 72px;
+}
+
+.archive h2 {
+  font-size: 1.9rem;
+}
+
+.archive > p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
 /* Inner pages ------------------------------------------------------------- */
 
 .page-heading {

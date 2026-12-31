@@ -43,7 +43,18 @@ test('Home contains exactly three featured projects and a path to the full index
   assert.equal((home.match(/class="work-item"/g) ?? []).length, 3)
   assert.match(home, /href="\/projects"[^>]*>full list/)
   assert.match(home, /href="\/about"[^>]*>About me/)
-  for (const slug of ['resolve', 'wellspring', 'sedes']) assert.match(home, new RegExp(`href="/projects/${slug}"`))
+  for (const slug of ['wellspring', 'sedes', 'server-cleanup']) assert.match(home, new RegExp(`href="/projects/${slug}"`))
+})
+
+test('projects no longer in use are listed under Archive, and only there', () => {
+  const html = pages.find(page => page.path === '/projects').html
+  const [current, archive] = html.split('id="archive-title"')
+  assert.ok(archive, 'Projects has an Archive section')
+  for (const slug of ['resolve', 'lotflow', 'pmrtool']) {
+    assert.match(archive, new RegExp(`href="/projects/${slug}"`))
+    assert.doesNotMatch(current, new RegExp(`href="/projects/${slug}"`))
+  }
+  assert.match(current, /href="\/projects\/wellspring"/)
 })
 
 test('each project detail has its own title, a return link and next-project navigation', () => {

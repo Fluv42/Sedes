@@ -11,6 +11,8 @@ export type Project = {
   role: string
   mark: Mark
   category: Category
+  // No longer in use: listed under Archive on Projects, below everything else.
+  archived?: boolean
   repository?: string
   // Where it's live, when it's public.
   site?: string
@@ -22,18 +24,6 @@ export type Project = {
 // Written plainly, the way I'd explain it out loud. Facts are checked in docs/content-sources.md.
 export const projects: Project[] = [
   {
-    slug: 'resolve', title: 'Resolve', type: 'Web app', year: '2026–present',
-    status: 'Live', category: 'Work', mark: 'resolve',
-    summary: 'The ticketing system I run the IT desk on. Every call becomes a ticket in seconds, and the numbers are honest.',
-    stack: 'React · TypeScript · Express · SQLite', role: 'I planned it, designed it and tested it, and it’s what I work from',
-    sections: [
-      { title: 'The job', paragraphs: ['In October 2026 I became the first call for IT across five dealerships and a body shop: about 210 people, and about as many computers. Calls, walk-ups and emails come in from every direction, and anything bigger goes to our outside IT provider. I needed one place to keep all of it, that I could use from my phone between calls.'] },
-      { title: 'What I built', paragraphs: ['Resolve has a Desk for support tickets and a Projects board for planned work. Logging a call takes about ten seconds, or I can paste one sentence and it fills in the form. Priority isn’t a guess: it comes from a written table of impact and urgency, and every escalation to our outside provider runs on its own clock.', 'It keeps track of downtime at each store, and can check each store’s internet connection to notice an outage before anyone calls. The reports are worked out from a history that’s only ever added to, so the numbers are honest and can’t be quietly edited. Due dates can show up in Outlook, next to my meetings.'] },
-      { title: 'How it feels', paragraphs: ['It installs to the iPhone’s Home Screen like an app, and moves like Apple’s own: swipe back, sheets that pull down to close, and Back that returns you to exactly where you were. It carries over this site’s field, its colour glow and its Libron type, so it’s calm to look at all day.', 'Under that are nearly a thousand automated tests, nightly backups, and a fallback spreadsheet for the day it’s ever down. It reuses the best parts of LotFlow, like live updates and the deploy and backup routines.'] },
-      { title: 'Where it stands', paragraphs: ['Live and in use at work since October 23, 2026. Two-way Outlook, phone notifications and a page where staff can report problems themselves come next, if using it shows they’re worth it.'] },
-    ],
-  },
-  {
     slug: 'wellspring', title: 'Wellspring Counselling', type: 'Website', year: '2026',
     status: 'Live', category: 'Personal', mark: 'wellspring', site: 'https://wscounselling.ca',
     summary: 'The website for my mom’s counselling practice: calm, easy to find your way around, and clear about where to get help.',
@@ -43,19 +33,6 @@ export const projects: Project[] = [
       { title: 'What I built', paragraphs: ['Five pages: Home, Counselling, Speaking, About and Contact. It keeps her original mountain-and-waterfall logo, in cool whites and deep-well blue, with soft footage of far-off waterfalls running beside the words. Each visit shows the next waterfall, with its own verse.', 'Crisis numbers, 9-8-8 and 9-1-1, are on every page and never hidden behind an animation. There’s no sound and no intro to get through, and a pause button on the video. On a phone that’s saving data, it shows a still instead.', 'The contact form works without JavaScript and goes to her by email through a small Cloudflare Worker. Nothing is stored, it asks people not to include health details, and it has spam protection and rate limits built in. There’s a privacy page, and a one-page speaker kit for event organizers, drawn from the same words as the site.'] },
       { title: 'Working with her', paragraphs: ['I started with six visual directions for her to react to, then built the one that fit. Anything about her credentials, services or privacy waited for her to confirm it, through a review page where she answered the open questions herself.'] },
       { title: 'Where it stands', paragraphs: ['Live at wscounselling.ca since October 2026, with email for the practice set up alongside it.'] },
-    ],
-  },
-  {
-    slug: 'lotflow', title: 'LotFlow', type: 'Web app', year: '2025–2026',
-    status: 'Shelved', category: 'Work', mark: 'lotflow',
-    summary: 'A shared board that showed where every vehicle was between reconditioning and delivery, and who had it.',
-    stack: 'React · TypeScript · Express · SQLite',
-    role: 'I planned it, designed it, tested it and wrote the guides',
-    sections: [
-      { title: 'The job', paragraphs: ['Before a car can be sold or handed over, it goes through a few departments. Somewhere along the way it gets hard to tell where it is, what it still needs, and who has it. I wanted one place anyone could look and know.'] },
-      { title: 'What I built', paragraphs: ['There’s a Recon board and a Delivery board. Each vehicle has its details, its tasks, who it’s assigned to, and a history of what’s happened to it. People only see the stores and tools their job needs, and there are notifications, a way to send feedback, and some reporting.', 'I worked out how it should work and look, read through every change and tested it. I also wrote the guides, built a practice mode for new people, and set up backups.'] },
-      { title: 'What I learned', paragraphs: ['A board only helps if it matches how people already work. Most of my time went into making handoffs obvious, keeping it usable on a phone, and making it simple enough that nobody would need a training session to get started.'] },
-      { title: 'Where it stands', paragraphs: ['Shelved in October 2026, before it was rolled out. The code, the guides and the backups are saved, so it can be picked up again if the time comes.'] },
     ],
   },
   {
@@ -137,8 +114,33 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'resolve', title: 'Resolve', type: 'Web app', year: '2026',
+    status: 'Retired', category: 'Work', mark: 'resolve', archived: true,
+    summary: 'A ticketing system I built for the IT desk at my last job, made to turn a call into a ticket in seconds.',
+    stack: 'React · TypeScript · Express · SQLite', role: 'I planned it, designed it and tested it',
+    sections: [
+      { title: 'The job', paragraphs: ['In October 2026 I became the first call for IT across five dealerships and a body shop: about 210 people, and about as many computers. Calls, walk-ups and emails came in from every direction, and anything bigger went to our outside IT provider. I needed one place to keep all of it, that I could use from my phone between calls.'] },
+      { title: 'What I built', paragraphs: ['Resolve has a Desk for support tickets and a Projects board for planned work. Logging a call takes about ten seconds, or I can paste one sentence and it fills in the form. Priority isn’t a guess: it comes from a written table of impact and urgency, and every escalation to our outside provider runs on its own clock.', 'It keeps track of downtime at each store, and can check each store’s internet connection to notice an outage before anyone calls. The reports are worked out from a history that’s only ever added to, so the numbers are honest and can’t be quietly edited. Due dates can show up in Outlook, next to my meetings.'] },
+      { title: 'How it feels', paragraphs: ['It installs to the iPhone’s Home Screen like an app, and moves like Apple’s own: swipe back, sheets that pull down to close, and Back that returns you to exactly where you were. It carries over this site’s field, its colour glow and its Libron type, so it’s calm to look at all day.', 'Under that are nearly a thousand automated tests, nightly backups, and a fallback spreadsheet for the day it’s ever down. It reuses the best parts of LotFlow, like live updates and the deploy and backup routines.'] },
+      { title: 'Where it stands', paragraphs: ['Retired. It went live on October 23, 2026, but I barely got to use it before I left that job in December, and it isn’t in use now.'] },
+    ],
+  },
+  {
+    slug: 'lotflow', title: 'LotFlow', type: 'Web app', year: '2025–2026',
+    status: 'Shelved', category: 'Work', mark: 'lotflow', archived: true,
+    summary: 'A shared board that showed where every vehicle was between reconditioning and delivery, and who had it.',
+    stack: 'React · TypeScript · Express · SQLite',
+    role: 'I planned it, designed it, tested it and wrote the guides',
+    sections: [
+      { title: 'The job', paragraphs: ['Before a car can be sold or handed over, it goes through a few departments. Somewhere along the way it gets hard to tell where it is, what it still needs, and who has it. I wanted one place anyone could look and know.'] },
+      { title: 'What I built', paragraphs: ['There’s a Recon board and a Delivery board. Each vehicle has its details, its tasks, who it’s assigned to, and a history of what’s happened to it. People only see the stores and tools their job needs, and there are notifications, a way to send feedback, and some reporting.', 'I worked out how it should work and look, read through every change and tested it. I also wrote the guides, built a practice mode for new people, and set up backups.'] },
+      { title: 'What I learned', paragraphs: ['A board only helps if it matches how people already work. Most of my time went into making handoffs obvious, keeping it usable on a phone, and making it simple enough that nobody would need a training session to get started.'] },
+      { title: 'Where it stands', paragraphs: ['Shelved in October 2026, before it was rolled out. The code, the guides and the backups are saved, so it can be picked up again if the time comes.'] },
+    ],
+  },
+  {
     slug: 'pmrtool', title: 'PMRTool', type: 'Internal tool', year: 'Before LotFlow',
-    status: 'Retired', category: 'Work', mark: 'monogram',
+    status: 'Retired', category: 'Work', mark: 'monogram', archived: true,
     summary: 'An earlier vehicle appraisal tool I worked on before LotFlow.',
     stack: 'React · TypeScript', role: 'Built for use inside the company',
     sections: [
@@ -151,6 +153,6 @@ export const projects: Project[] = [
 
 export const categories: Category[] = ['Work', 'Personal', 'University']
 
-export const featuredProjects = ['resolve', 'wellspring', 'sedes'].map(
+export const featuredProjects = ['wellspring', 'sedes', 'server-cleanup'].map(
   slug => projects.find(project => project.slug === slug)!,
 )

@@ -9,8 +9,8 @@ const titles: Record<string, string> = {
 }
 // What each page is about, for search results and link previews (LinkedIn, Slack, messages).
 const descriptions: Record<string, string> = {
-  '/': 'Micah VanEwyk is an IT specialist and developer in Southwestern Ontario. Projects, a bit about him, and how to get in touch.',
-  '/about': 'Micah VanEwyk: IT specialist for a group of car dealerships, with a B.I.T. from Carleton University. Résumé in PDF and Word.',
+  '/': 'Micah VanEwyk is a technical support analyst and developer in Southwestern Ontario. Projects, a bit about him, and how to get in touch.',
+  '/about': 'Micah VanEwyk: associate technical support analyst at Optum, part of UnitedHealth Group, with a B.I.T. from Carleton University. Résumé in PDF and Word.',
   '/projects': 'Things Micah VanEwyk has built at work, on his own, and at university.',
   '/contact': 'How to reach Micah VanEwyk: email, LinkedIn and GitHub.',
 }
@@ -25,7 +25,7 @@ export function getPageTitle(path: string) {
 // The link-preview card for each page (public/og/<file>.jpg, drawn by `npm run og`).
 export function getPageCard(path: string) {
   const file = path === '/' ? 'home' : path.slice(1).replace(/\//g, '-')
-  if (path === '/') return { file, title: site.name, kicker: 'IT specialist and developer', description: 'In Southwestern Ontario. What I’ve made, a bit about me, and how to get in touch.' }
+  if (path === '/') return { file, title: site.name, kicker: 'Technical support analyst and developer', description: 'In Southwestern Ontario. What I’ve made, a bit about me, and how to get in touch.' }
   const project = projects.find(item => path === `/projects/${item.slug}`)
   if (project) return { file, title: project.title, kicker: `${project.type} by ${site.name}` }
   return { file, title: getPageTitle(path), kicker: site.name }
